@@ -8,6 +8,7 @@ let firstCard = null;
 let secondCard = null;
 let lockBoard = false;
 
+
 function shuffle(array) {
     array.sort(() => Math.random() - 0.5);
 }
@@ -16,9 +17,14 @@ export function createBoard(cardCount) {
     const selectedCards = allCards.slice(0, cardCount / 2);
     const cards = [...selectedCards, ...selectedCards];
     shuffle(cards);
+    gameBoard.innerHTML = "";
+    resetBoard();
     cards.forEach(card => {
         const cardElement = createCardElement(card);
-        cardElement.addEventListener('click', () => flipCard(cardElement, handleCardFlip));
+        cardElement.addEventListener('click', () => {
+            if (lockBoard) return;
+            flipCard(cardElement, handleCardFlip);
+        });
         gameBoard.appendChild(cardElement);
     });
 }
